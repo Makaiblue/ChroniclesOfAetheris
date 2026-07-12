@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chronicles of Aetheris: O Último Tomo</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="game-container">
+        <!-- Barra superior de status -->
+        <div id="hud">
+            <div id="hud-left">
+                <span id="player-name-display"></span>
+                <span id="player-level"></span>
+                <span id="player-race-class"></span>
+                <span id="player-relic"></span>
+                <span id="player-tome"></span>
+            </div>
+            <div id="hud-right">
+                <div id="hp-bar-container">
+                    <div id="hp-bar-fill"></div>
+                    <span id="hp-text"></span>
+                </div>
+                <div id="mana-bar-container">
+                    <div id="mana-bar-fill"></div>
+                    <span id="mana-text"></span>
+                </div>
+                <div id="xp-bar-container">
+                    <div id="xp-bar-fill"></div>
+                    <span id="xp-text"></span>
+                </div>
+                <div id="stats-display"></div>
+            </div>
+        </div>
+
+        <!-- Área principal do jogo -->
+        <div id="main-area">
+            <div id="game-text"></div>
+            <div id="game-choices"></div>
+            <div id="game-input-area" style="display:none;">
+                <input type="text" id="game-input" placeholder="Digite aqui...">
+                <button id="game-input-btn">Enviar</button>
+            </div>
+        </div>
+
+        <!-- Painel lateral de inventário -->
+        <div id="inventory-panel" style="display:none;">
+            <h3>Inventário</h3>
+            <div id="inventory-list"></div>
+            <div id="fragment-panel">
+                <h4>Fragmentos de Relíquia</h4>
+                <div id="fragment-equipped"></div>
+                <div id="fragment-owned"></div>
+            </div>
+            <button id="close-inventory">Fechar</button>
+        </div>
+    </div>
+
+    <script src="save.js"></script>
+    <script src="player.js"></script>
+    <script src="enemy.js"></script>
+    <script src="inventory.js"></script>
+    <script src="battle.js"></script>
+    <script src="events.js"></script>
+    <script src="ui.js"></script>
+    <script src="game.js"></script>
+    <script src="main.js"></script>
+</body>
+</html>

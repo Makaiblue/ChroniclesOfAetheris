@@ -1,0 +1,304 @@
+:root {
+    --bg-dark: #0a0a0f;
+    --bg-panel: #12121a;
+    --text-primary: #c8c0b0;
+    --text-secondary: #8a8070;
+    --border-color: #3a3020;
+    --accent-gold: #c8a030;
+    --hp-red: #c03030;
+    --mana-blue: #3040c0;
+    --xp-green: #30a030;
+    --danger: #c02020;
+    --success: #20a020;
+    --magic-purple: #8030c0;
+    --rare-orange: #c87020;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #050508;
+    color: var(--text-primary);
+    font-family: 'Courier New', monospace;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-image: radial-gradient(ellipse at center, #1a1a2e 0%, #050508 70%);
+}
+
+#game-container {
+    width: 95%;
+    max-width: 1000px;
+    height: 95vh;
+    max-height: 800px;
+    background-color: var(--bg-dark);
+    border: 2px solid var(--border-color);
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 0 30px rgba(0, 0, 0, 0.8), 0 0 10px rgba(200, 160, 48, 0.1);
+}
+
+/* HUD */
+#hud {
+    background: linear-gradient(180deg, #1a1a28 0%, #12121a 100%);
+    border-bottom: 2px solid var(--border-color);
+    padding: 8px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    font-size: 0.8em;
+}
+
+#hud-left span {
+    margin-right: 12px;
+}
+
+#player-name-display { color: var(--accent-gold); font-weight: bold; }
+#player-level { color: var(--xp-green); }
+#player-race-class { color: var(--text-secondary); }
+#player-relic { color: var(--magic-purple); }
+#player-tome { color: #c08030; }
+
+#hud-right {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 200px;
+}
+
+#hp-bar-container, #mana-bar-container, #xp-bar-container {
+    background-color: #1a1a1a;
+    border: 1px solid #333;
+    height: 14px;
+    position: relative;
+    border-radius: 3px;
+    overflow: hidden;
+}
+
+#hp-bar-fill {
+    background: linear-gradient(90deg, #801010, #c03030);
+    height: 100%;
+    width: 100%;
+    transition: width 0.3s;
+}
+
+#mana-bar-fill {
+    background: linear-gradient(90deg, #101060, #3040c0);
+    height: 100%;
+    width: 100%;
+    transition: width 0.3s;
+}
+
+#xp-bar-fill {
+    background: linear-gradient(90deg, #104010, #30a030);
+    height: 100%;
+    width: 0%;
+    transition: width 0.3s;
+}
+
+#hp-text, #mana-text, #xp-text {
+    position: absolute;
+    top: 0;
+    left: 4px;
+    font-size: 0.7em;
+    color: #fff;
+    text-shadow: 1px 1px 1px #000;
+}
+
+#stats-display {
+    font-size: 0.7em;
+    color: var(--text-secondary);
+}
+
+/* Área principal */
+#main-area {
+    flex: 1;
+    overflow-y: auto;
+    padding: 16px;
+    background-color: rgba(10, 10, 20, 0.5);
+    background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%231a1a2e' fill-opacity='0.4'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+
+#game-text {
+    line-height: 1.6;
+    margin-bottom: 16px;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+}
+
+#game-choices {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+#game-choices button {
+    background: linear-gradient(180deg, #2a2010 0%, #1a1008 100%);
+    color: var(--accent-gold);
+    border: 1px solid var(--border-color);
+    padding: 8px 16px;
+    cursor: pointer;
+    font-family: 'Courier New', monospace;
+    font-size: 0.9em;
+    border-radius: 4px;
+    transition: all 0.2s;
+}
+
+#game-choices button:hover {
+    background: linear-gradient(180deg, #3a2a10 0%, #2a1808 100%);
+    border-color: var(--accent-gold);
+    box-shadow: 0 0 8px rgba(200, 160, 48, 0.3);
+}
+
+#game-choices button:active {
+    transform: scale(0.97);
+}
+
+#game-input-area {
+    margin-top: 16px;
+    display: flex;
+    gap: 8px;
+}
+
+#game-input {
+    flex: 1;
+    background: #1a1a1a;
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
+    padding: 8px 12px;
+    font-family: 'Courier New', monospace;
+    font-size: 0.9em;
+    border-radius: 4px;
+    outline: none;
+}
+
+#game-input:focus {
+    border-color: var(--accent-gold);
+}
+
+#game-input-btn {
+    background: var(--accent-gold);
+    color: #000;
+    border: none;
+    padding: 8px 16px;
+    cursor: pointer;
+    font-family: 'Courier New', monospace;
+    border-radius: 4px;
+}
+
+/* Painel de inventário */
+#inventory-panel {
+    position: absolute;
+    right: 10px;
+    top: 80px;
+    width: 280px;
+    background: var(--bg-panel);
+    border: 2px solid var(--border-color);
+    border-radius: 8px;
+    padding: 16px;
+    z-index: 10;
+    max-height: 70vh;
+    overflow-y: auto;
+}
+
+#inventory-panel h3 {
+    color: var(--accent-gold);
+    margin-bottom: 8px;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 4px;
+}
+
+#inventory-list div {
+    padding: 4px 0;
+    border-bottom: 1px dotted #222;
+}
+
+#close-inventory {
+    margin-top: 12px;
+    width: 100%;
+    background: #2a1010;
+    color: #c04040;
+    border: 1px solid #402020;
+    padding: 6px;
+    cursor: pointer;
+    font-family: 'Courier New', monospace;
+    border-radius: 4px;
+}
+
+/* Cores especiais */
+.text-danger { color: var(--danger); }
+.text-success { color: var(--success); }
+.text-magic { color: var(--magic-purple); }
+.text-gold { color: var(--accent-gold); }
+.text-rare { color: var(--rare-orange); }
+
+/* Responsivo */
+@media (max-width: 600px) {
+    #game-container {
+        width: 100%;
+        height: 100vh;
+        max-height: none;
+        border-radius: 0;
+        border: none;
+    }
+    #hud {
+        font-size: 0.65em;
+        padding: 4px 8px;
+    }
+    #game-choices button {
+        padding: 6px 10px;
+        font-size: 0.8em;
+    }
+    /* Barras de Ataque e Poder Mágico no HUD */
+.stat-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin: 2px 0;
+}
+
+.stat-label {
+    font-size: 0.8em;
+    color: var(--text-primary);
+    min-width: 80px;
+}
+
+.stat-bar-container {
+    flex: 1;
+    height: 8px;
+    background-color: #1a1a1a;
+    border: 1px solid #333;
+    border-radius: 2px;
+    overflow: hidden;
+}
+
+.stat-bar-fill {
+    height: 100%;
+    transition: width 0.3s;
+}
+
+.atk-fill {
+    background: linear-gradient(90deg, #c04010, #e07020);
+    box-shadow: 0 0 4px rgba(200, 100, 30, 0.5);
+}
+
+.pm-fill {
+    background: linear-gradient(90deg, #5020a0, #8040d0);
+    box-shadow: 0 0 4px rgba(120, 60, 200, 0.5);
+}
+
+/* Ajustes para o HUD em telas menores */
+@media (max-width: 600px) {
+    .stat-label {
+        font-size: 0.6em;
+        min-width: 50px;
+    }
+}
+}
