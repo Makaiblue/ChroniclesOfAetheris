@@ -9,7 +9,7 @@ const ENEMY_DATA = {
         "Nocthar, o Último Arquivista"
     ],
     baseLife: [25, 35, 45, 55, 50, 60, 110, 130, 160, 380],
-    baseAttack: [8, 12, 16, 20, 18, 22, 30, 35, 40, 55],
+    baseAttack: [8, 12, 16, 18, 20, 22, 24, 26, 28, 30],
     xpReward: [15, 22, 32, 40, 36, 45, 70, 90, 120, 800],
     drops: [
         "Fragmento de Éter", "Página Perdida", "Cristal Arcano",
@@ -27,7 +27,7 @@ const MINIBOSS_DATA = {
         "Nocthar, o Último Arquivista"
     ],
     life: [50, 65, 80, 95, 110, 130, 150, 170, 195, 350],
-    attack: [14, 18, 22, 26, 30, 34, 38, 42, 46, 48],
+    attack: [14, 18, 22, 26, 30, 32, 36, 40, 42, 45],
     xpReward: [60, 85, 110, 135, 160, 185, 210, 240, 275, 1000]
 };
 
